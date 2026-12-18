@@ -1,0 +1,1510 @@
+/* =============================================================
+   Christian Joshua Tulod — Premium Portfolio
+   -------------------------------------------------------------
+   Table of contents:
+     1. Reset & base
+     2. Theme variables (light / dark)
+     3. Header, brand & navigation
+     4. Hero
+     5. Shared section layout
+     6. Work / projects
+     7. About & skills
+     8. Achievements (journey)
+     9. Résumé
+    10. Contact
+    11. Footer
+    12. Animations & reduced motion
+    13. Responsive breakpoints
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. Reset & base
+   ------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px; /* Offset so anchored sections clear the sticky header */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Manrope, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s, color .25s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top accent line above the page */
+.topline {
+  height: 5px;
+  background: #07512f;
+}
+
+/* -------------------------------------------------------------
+   2. Theme variables
+   Every color is a custom property so the dark theme only needs
+   to redefine the palette below.
+   ------------------------------------------------------------- */
+html[data-theme="light"] {
+  --bg: #f8faf7;
+  --surface: #fbfcfa;
+  --card: #fff;
+  --ink: #111914;
+  --muted: #718076;
+  --line: #e2eae2;
+  --green: #07512f;
+  --green2: #17643b;
+  --soft: #edf5ed;
+  --contact: #e8f2e8;
+  --shadow: 0 12px 32px #0c4a2710;
+}
+
+html[data-theme="dark"] {
+  --bg: #101713;
+  --surface: #151f19;
+  --card: #1b2820;
+  --ink: #edf5ee;
+  --muted: #a1b2a5;
+  --line: #2a3a2e;
+  --green: #8bc69b;
+  --green2: #9dd5aa;
+  --soft: #223328;
+  --contact: #1a2a20;
+  --shadow: 0 12px 32px #0005;
+}
+
+/* -------------------------------------------------------------
+   3. Header, brand & navigation
+   ------------------------------------------------------------- */
+.site-header {
+  height: 88px;
+  padding: 0 6.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.brand span {
+  font-size: 43px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -.16em;
+  color: var(--green);
+  transform: skew(-12deg);
+  padding-right: 8px;
+}
+
+.brand small {
+  font-size: 8px;
+  letter-spacing: .18em;
+  font-weight: 800;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding: 5px 0 5px 15px;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.site-header nav a {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.nav-github {
+  padding: 11px 17px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 9px 12px;
+  font: 700 10px Manrope;
+  cursor: pointer;
+}
+
+.theme-icon {
+  font-size: 15px;
+}
+
+.menu-toggle {
+  display: none; /* Shown only in the mobile breakpoint */
+}
+
+/* -------------------------------------------------------------
+   4. Hero
+   Two-column layout: copy on the left, illustrated portrait on
+   the right (decorative disc, orbit ring, stamp and index).
+   ------------------------------------------------------------- */
+.section-wrap {
+  padding-left: 8.5%;
+  padding-right: 8.5%;
+}
+
+.hero {
+  min-height: 670px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 40px;
+  padding-top: 60px;
+  padding-bottom: 65px;
+  overflow: hidden;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 9px;
+  letter-spacing: .17em;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.availability span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #45a66a;
+  box-shadow: 0 0 0 5px #45a66a1b;
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: .19em;
+  color: var(--green);
+  font-weight: 800;
+  margin: 35px 0 17px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 6.5vw, 91px);
+  line-height: .96;
+  letter-spacing: -.085em;
+  margin: 0;
+  font-weight: 800;
+}
+
+/* Serif italic accent used on emphasized words in headings */
+.hero h1 em,
+h2 em {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  color: var(--green);
+}
+
+.hero-role {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 25px 0 12px;
+}
+
+.hero-role b {
+  color: var(--green);
+  padding: 0 7px;
+}
+
+.intro {
+  max-width: 490px;
+  font: 14px/1.9 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 28px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 21px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.button.dark {
+  background: var(--green);
+  color: #fff;
+}
+
+.button.light {
+  background: #fff;
+  color: #07512f;
+}
+
+.text-link {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 48px;
+}
+
+.social a {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.social span {
+  height: 1px;
+  width: 35px;
+  background: var(--line);
+}
+
+.social small {
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* --- Hero artwork --- */
+.hero-art {
+  height: 490px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-disc {
+  position: absolute;
+  width: 410px;
+  height: 410px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #e8f3e8, #c9dfcb 65%, #a7c9ad);
+}
+
+.orbit {
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  border: 1px solid #9fbea5;
+  border-radius: 50%;
+  transform: rotate(-20deg) scaleY(.57);
+}
+
+/* The portrait keeps its transparent PNG proportions with object-fit */
+.portrait {
+  position: absolute;
+  width: 390px;
+  height: 455px;
+  right: 7%;
+  bottom: 0;
+  display: grid;
+  place-items: end center;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: auto;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.stamp {
+  position: absolute;
+  left: 2%;
+  bottom: 62px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: .12em;
+  line-height: 1.6;
+  transform: rotate(-12deg);
+  box-shadow: 0 15px 35px #07512f30;
+}
+
+.stamp i {
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.stamp b {
+  font-size: 19px;
+}
+
+.hero-index {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* -------------------------------------------------------------
+   5. Shared section layout
+   ------------------------------------------------------------- */
+.section {
+  padding: 105px 8.5%;
+}
+
+.work {
+  background: var(--surface);
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.section-head .eyebrow {
+  margin: 0 0 16px;
+}
+
+.section h2,
+.resume h2 {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.02;
+  letter-spacing: -.075em;
+  margin: 0;
+}
+
+.section-note {
+  max-width: 330px;
+  font: 13px/1.8 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+
+/* -------------------------------------------------------------
+   6. Work / projects
+   Featured project spans both columns; the other two sit side by
+   side. "Visual" panels are CSS-drawn previews, not screenshots.
+   ------------------------------------------------------------- */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+}
+
+.featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+}
+
+.visual {
+  height: 290px;
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+}
+
+.visual > small {
+  font-size: 8px;
+  letter-spacing: .16em;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+/* -- Featured CQI project preview -- */
+.cqi {
+  background: radial-gradient(ellipse at 70% 35%, #d4e9d6, #eaf2e8 55%, #d9e8d8);
+  color: #45614b;
+}
+
+.mock {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 27%;
+  padding: 22px;
+  background: #ffffffd9;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px #1a45221a;
+}
+
+.mock > b {
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: #42644b;
+}
+
+.nodes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 19px 0;
+}
+
+.nodes > span {
+  background: #f1f7f0;
+  border: 1px solid #dce9dc;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.nodes > span.active {
+  background: #e0f0e1;
+  border-color: #9fc7a4;
+}
+
+.nodes small {
+  font-size: 7px;
+  color: #6c8a70;
+}
+
+.nodes strong {
+  font-size: 25px;
+  color: #17643b;
+}
+
+.nodes i {
+  font-size: 7px;
+  color: #738076;
+  font-style: normal;
+}
+
+.nodes > b {
+  color: #73977a;
+}
+
+.mock > small {
+  font-size: 7px;
+  letter-spacing: .1em;
+  color: #6b866f;
+}
+
+/* -- Shared project information block -- */
+.project-info {
+  padding: 30px;
+}
+
+.project-info > small {
+  font-size: 8px;
+  letter-spacing: .14em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.project-info h3 {
+  font-size: 22px;
+  letter-spacing: -.04em;
+  margin: 13px 0;
+}
+
+.project-info p {
+  font: 12px/1.9 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+
+.project-info > a {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.tags span {
+  background: var(--soft);
+  border-radius: 99px;
+  padding: 7px 10px;
+  font-size: 9px;
+  color: var(--green2);
+}
+
+/* -- Horror game concept preview -- */
+.horror {
+  background: radial-gradient(ellipse at 70% 35%, #42694b, #152d1e 48%, #08160e);
+  color: #d9eadc;
+}
+
+.horror > small {
+  color: #b5cbb8;
+}
+
+.horror-title {
+  position: absolute;
+  left: 12%;
+  top: 27%;
+  font-size: 8px;
+  letter-spacing: .18em;
+}
+
+.horror-title h3 {
+  font-size: 48px;
+  line-height: .9;
+  letter-spacing: -.07em;
+  color: #fff;
+}
+
+.horror-title em {
+  font-family: Georgia, serif;
+  color: #9ac5a4;
+}
+
+/* -- Todo list preview -- */
+.todo {
+  background: linear-gradient(135deg, #e7eddf, #d4e1cd);
+}
+
+.todo-card {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 25%;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 20px 45px #1c361d20;
+  color: #26372a;
+}
+
+.todo-card h4 {
+  margin: 0 0 20px;
+}
+
+.todo-card p {
+  font-size: 10px;
+  color: #536457;
+  border-bottom: 1px solid #edf1ed;
+  padding: 8px 0;
+}
+
+.todo-card p b {
+  float: right;
+  font-size: 7px;
+  color: #7c9581;
+}
+
+.todo-card > small {
+  font-size: 7px;
+  letter-spacing: .14em;
+  color: #63816b;
+}
+
+/* -- GitHub call-to-action band and live repo grid -- */
+.github-band {
+  margin-top: 40px;
+  padding: 35px 40px;
+  background: #07512f;
+  color: #fff;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.github-band small {
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: #a9d9b5;
+}
+
+.github-band h3 {
+  font-size: 22px;
+  margin: 12px 0 5px;
+}
+
+.github-band p {
+  font-size: 11px;
+  color: #c1d8c7;
+}
+
+.repo-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 45px 0 16px;
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--green);
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.repo-card {
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.repo-name {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.repo-description,
+.repo-meta {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------
+   7. About & skills
+   ------------------------------------------------------------- */
+.about {
+  background: var(--surface);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9%;
+  margin-top: 40px;
+}
+
+.lead {
+  font-size: 19px;
+  line-height: 1.7;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.about-grid > div:first-child > p:not(.lead) {
+  font: 13px/1.9 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+
+.skills {
+  padding: 28px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.skills-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: var(--green);
+  margin-bottom: 25px;
+}
+
+.skill-item {
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.skill-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.skill-meta small {
+  font-size: 8px;
+  letter-spacing: .1em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.skill-meta span {
+  font-size: 9px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Skill bars start at width 0 and fill to --level when revealed */
+.skill-track {
+  height: 5px;
+  background: var(--line);
+  border-radius: 99px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.skill-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #07512f, #65a876);
+  border-radius: 99px;
+  transition: width 1.2s cubic-bezier(.2, .7, .2, 1);
+}
+
+.skills.in-view .skill-track i {
+  width: var(--level);
+}
+
+.skills-footnote {
+  display: block;
+  margin-top: 12px;
+  font-size: 8px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.education {
+  margin-top: 70px;
+  padding-top: 35px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.education small {
+  font-size: 8px;
+  letter-spacing: .18em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.education h3 {
+  font-size: 22px;
+}
+
+.education p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.education .edit-note {
+  font-size: 9px;
+  font-style: italic;
+}
+
+.education strong {
+  font-size: 70px;
+  color: var(--line);
+  font-style: italic;
+}
+
+/* -------------------------------------------------------------
+   8. Achievements (journey)
+   ------------------------------------------------------------- */
+.journey {
+  background: var(--bg);
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.achievement-card {
+  position: relative;
+  padding: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-height: 260px;
+  box-shadow: var(--shadow);
+}
+
+.achievement-mark {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  font: italic 28px Georgia;
+  color: var(--line);
+}
+
+.achievement-card > small {
+  font-size: 8px;
+  letter-spacing: .14em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.achievement-card h3 {
+  font-size: 19px;
+  margin: 24px 0 12px;
+}
+
+.achievement-card p {
+  font: 12px/1.8 "DM Sans", sans-serif;
+  color: var(--muted);
+}
+
+/* Reminder badge for items still needing proof */
+.evidence {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 8px;
+  color: #9a7132;
+  background: #f8f0df;
+  padding: 7px 9px;
+  border-radius: 99px;
+}
+
+.section-footnote {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
+/* -------------------------------------------------------------
+   9. Résumé
+   ------------------------------------------------------------- */
+.resume {
+  padding-top: 35px;
+  padding-bottom: 95px;
+}
+
+.resume-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 48px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.resume-panel .eyebrow {
+  margin: 0 0 17px;
+}
+
+.resume-panel h2 {
+  font-size: clamp(37px, 4vw, 52px);
+}
+
+.resume-panel p:not(.eyebrow) {
+  max-width: 450px;
+  color: var(--muted);
+  font: 12px/1.8 "DM Sans", sans-serif;
+}
+
+/* -------------------------------------------------------------
+   10. Contact
+   ------------------------------------------------------------- */
+.contact {
+  background: var(--contact);
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.contact-top small {
+  font-size: 8px;
+  letter-spacing: .17em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.contact h2 {
+  font-size: clamp(54px, 8vw, 96px);
+  line-height: .95;
+  letter-spacing: -.085em;
+  margin: 55px 0 20px;
+}
+
+.contact-copy {
+  font-size: 12px;
+  max-width: 560px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.profile-heading {
+  margin: 42px 0 15px;
+}
+
+.profile-heading small {
+  font-size: 8px;
+  letter-spacing: .16em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.profile-heading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Profile and email cards share the same layout; only the
+   left accent strip differs (LinkedIn blue/green vs. Gmail colors). */
+.profile-card,
+.email-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(100%, 620px);
+  padding: 22px 24px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: .25s;
+}
+
+.profile-card::before,
+.email-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: 17px 0 0 17px;
+  background: linear-gradient(180deg, #0a66c2, #16824b);
+}
+
+.email-card::before {
+  background: linear-gradient(180deg, #fbbc04, #ea4335 34%, #4285f4 68%, #34a853);
+}
+
+.profile-card:hover,
+.email-card:hover {
+  transform: translateY(-4px);
+}
+
+.linkedin-icon,
+.gmail-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+}
+
+.linkedin-icon {
+  background: #0a66c2;
+  color: white;
+  font-weight: 900;
+}
+
+.linkedin-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.gmail-icon {
+  background: #e1f3e6;
+}
+
+.gmail-icon svg {
+  width: 31px;
+  height: 31px;
+}
+
+.profile-card > span:nth-child(2),
+.email-card > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-card small,
+.email-card small {
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.profile-card strong,
+.email-card strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-card i {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.profile-card > b,
+.email-card > b {
+  font-size: 22px;
+  color: var(--green);
+}
+
+.contact-foot {
+  margin-top: 85px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* -------------------------------------------------------------
+   11. Footer
+   ------------------------------------------------------------- */
+footer {
+  padding: 25px 6.2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+footer > span,
+footer > a:last-child {
+  font-size: 8px;
+  letter-spacing: .15em;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+/* -------------------------------------------------------------
+   12. Animations & reduced motion
+   JS adds .reveal, then .visible when an element enters view.
+   ------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* -------------------------------------------------------------
+   13. Responsive breakpoints
+   ------------------------------------------------------------- */
+
+/* Tablets / smaller laptops */
+@media (max-width: 1000px) {
+  .site-header {
+    padding: 0 4%;
+  }
+
+  .site-header nav {
+    gap: 14px;
+  }
+
+  .site-header nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .portrait {
+    right: 5%;
+  }
+
+  .repo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones: stacked hero, hamburger menu, single-column grids */
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .site-header {
+    height: 75px;
+    padding: 0 5%;
+    gap: 10px;
+  }
+
+  .brand span {
+    font-size: 36px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 0;
+    background: none;
+    padding: 10px;
+  }
+
+  .menu-toggle i {
+    width: 23px;
+    height: 2px;
+    background: var(--green);
+  }
+
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    padding: 18px 7% 24px;
+    background: var(--surface);
+    box-shadow: 0 15px 25px #132d1910;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-header nav.open {
+    display: flex;
+  }
+
+  .site-header nav a {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 12px;
+  }
+
+  .site-header nav .nav-github {
+    width: max-content;
+    padding: 11px 17px;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    padding: 8px 10px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 45px 6% 40px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(51px, 11vw, 68px);
+  }
+
+  .hero-role {
+    font-size: 16px;
+  }
+
+  .intro {
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .social {
+    margin-top: 35px;
+  }
+
+  .hero-art {
+    height: 330px;
+    margin-top: 25px;
+  }
+
+  .hero-disc {
+    width: 78vw;
+    height: 78vw;
+    max-width: 330px;
+    max-height: 330px;
+  }
+
+  .orbit {
+    width: 88vw;
+    height: 88vw;
+    right: -4%;
+    top: -5px;
+  }
+
+  .portrait {
+    width: min(88vw, 390px);
+    max-width: 390px;
+    height: 100%;
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 0;
+  }
+
+  .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .stamp {
+    width: 78px;
+    height: 78px;
+    left: 0;
+    bottom: 24px;
+    font-size: 7px;
+  }
+
+  .section {
+    padding: 76px 6%;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .section-note {
+    margin-top: 15px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .featured {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cqi {
+    min-height: 260px;
+    height: 260px;
+  }
+
+  .project-info {
+    padding: 24px;
+  }
+
+  .github-band {
+    padding: 25px 22px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .skill-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .skill-meta span {
+    text-align: left;
+  }
+
+  .education {
+    margin-top: 48px;
+  }
+
+  .education strong {
+    font-size: 52px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .achievement-card {
+    min-height: 0;
+  }
+
+  .resume {
+    padding-top: 0;
+    padding-bottom: 76px;
+  }
+
+  .resume-panel {
+    padding: 28px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .contact {
+    padding-top: 75px;
+  }
+
+  .contact-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact h2 {
+    font-size: clamp(49px, 11vw, 72px);
+    margin-top: 40px;
+  }
+
+  .contact-foot {
+    margin-top: 65px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  footer {
+    padding: 22px 6%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  footer > span {
+    order: 3;
+    width: 100%;
+  }
+
+  .profile-card,
+  .email-card {
+    padding: 17px 16px;
+    gap: 12px;
+  }
+
+  .profile-card strong,
+  .email-card strong {
+    font-size: 12px;
+  }
+
+  .profile-card i {
+    font-size: 10px;
+  }
+
+  .linkedin-icon,
+  .gmail-icon {
+    flex-basis: 43px;
+    width: 43px;
+    height: 43px;
+  }
+}
